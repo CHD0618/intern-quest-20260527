@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實習成果與心得報告 - 遊戲風格</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=ZCOOL+Xiaowei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    
+    <style>
+        /* 全域遊戲風格樣式 */
+        :root {
+            --game-bg: #0d0e15;
+            --game-panel: #1a1c2e;
+            --game-border: #475276;
+            --game-text-primary: #00ffcc;
+            --game-text-secondary: #ff007f;
+            --game-text-light: #ffffff;
+            --game-accent: #ffcc00;
+        }
+
+        .reveal {
+            background-color: var(--game-bg);
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            font-family: 'Share Tech Mono', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            color: var(--game-text-light);
+        }
+
+        /* 復古像素標題字型 */
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0px var(--game-text-secondary);
+            letter-spacing: 3px;
+        }
+
+        h1 { color: var(--game-text-primary) !important; font-size: 2.5em !important; }
+        h2 { color: var(--game-text-primary) !important; font-size: 1.8em !important; margin-bottom: 30px !important; }
+       
+        /* 遊戲大對話框面板 */
+        .game-panel {
+            background: var(--game-panel);
+            border: 4px solid var(--game-border);
+            padding: 30px !important;
+            box-shadow: 0px 0px 25px rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        /* 經典點擊超連結按鈕 */
+        .game-btn {
+            display: inline-block;
+            background: #252841;
+            border: 3px solid var(--game-border);
+            color: var(--game-text-light) !important;
+            padding: 10px 20px;
+            margin: 8px;
+            font-size: 0.85em;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--game-border);
+        }
+
+        .game-btn:hover {
+            background: var(--game-text-secondary);
+            color: white !important;
+            border-color: #ff66b2;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #ff66b2;
+        }
+
+        .arcade-btn {
+            display: inline-block;
+            background: #FFFFFF;
+            border: 4px solid #000000;
+            color: #000000;
+            padding: 12px 30px;
+            margin: 10px;
+            font-size: 0.9em !important;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-radius: 35px;
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+        }
+        .arcade-btn:hover { background: #E2E8F0; transform: scale(1.05); }
+        .signin-btn { background-color: #ED64A6; color: #FFFFFF !important; border-color: #C04F8A; }
+
+        /* 遊戲狀態條 HP/MP */
+        .status-bar-container {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 0.8em;
+        }
+        .status-label {
+            width: 80px;
+            color: var(--game-accent);
+            font-weight: bold;
+            text-align: left;
+        }
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px 40px;
+            font-size: 0.6em;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+        .status-bar-outer {
+            flex-grow: 1;
+            background: #111;
+            border: 2px solid var(--game-border);
+            height: 22px;
+            padding: 2px;
+        }
+        .status-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0055, #ff00aa);
+            box-shadow: 0 0 10px rgba(255, 0, 170, 0.5);
+        }
+        .status-bar-inner { height: 100%; }
+        .status-bar-inner.hp { background: #00ffcc; }
+
+        .game-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        .game-table th {
+            background: var(--game-border);
+            color: var(--game-accent);
+            padding: 10px;
+            border: 2px solid #252841;
+            text-align: left;
+        }
+        .game-table td {
+            background: rgba(26, 28, 46, 0.8);
+            padding: 10px;
+            border: 2px solid #252841;
+            text-align: left;
+        }
+        .game-table th { background: var(--game-border); color: var(--game-accent); padding: 15px; border: 2px solid #252841; text-align: left; }
+        .game-table td { background: rgba(26, 28, 46, 0.8); padding: 15px; border: 2px solid #252841; text-align: left; line-height: 1.5; }
+
+        .nav-btn {
+            display: inline-block;
+            background: #252841;
+            border: 3px solid var(--game-border);
+            color: var(--game-text-light) !important;
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 0.9em;
+            text-decoration: none !important;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--game-border);
+        }
+        .nav-btn:hover { background: var(--game-text-secondary); }
+
+        /* 左右按鈕容器 */
+        .menu-container {
+            margin-top: 30px;
+        }
+
+        /* 動態亮點效果 */
+        .blink { animation: blinker 1.2s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <section id="cover-page">
+                <div class="hud-top">
+                    <div style="text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 8px;"></div>
+                    </div>
+                    <div style="text-align: right;">                    
+                        <div style="display: flex; align-items: center; gap: 8px; justify-content: flex-end;"></div>
+                    </div>
+                </div>
+
+                <div class="game-panel" style="border-radius: 25px; border-color: #00ffcc; background: rgba(0,0,0,0.85); max-width: 900px; margin: 0 auto;">
+                    <h1 class="pixel-font" style="color: #00ffcc !important; text-shadow: 5px 5px 0 #ff007f;">溢泰實業股份有限公司<br><span style="font-size: 0.6em; display: block; margin-top: 15px;">歷險記!!!</span></h1>
+                    <div style="margin-top: 40px;">
+                        <a href="#/menu-page" class="arcade-btn pixel-font" style="background-color: #00d38d; color: #ffffff; border-color: #008236;">START</a>
+                        <a href="#/menu-page" class="arcade-btn pixel-font" style="background-color: #f1f1f1; color: #000000; border-color: #ffffff;">MISSION</a>
+                        <a href="#" class="arcade-btn pixel-font" style="background-color: #ffffff; color: #000000; border-color: #ffffff; ">SIGN IN</a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px; font-size: 1.3em; color: #ffffff;" class="pixel-font">
+                    <span style="color: #00ffcc;">PLAYER1</span> 洪誌遠 C0312 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: #ea00ff;">PLAYER2</span> 張 鐸 C0318
+                </div>
+            </section>
+
+            <section id="menu-page">
+                <h1 class="pixel-font" style="font-size: 1.8em !important; margin-bottom: 5px;">INTERNSHIP</h1>
+                <h1 class="pixel-font" style="background: #121212 !important; color: #ffcc00 !important; margin-top: 0; font-size: 2.3em !important; display: inline-block; padding: 0px 15px; border-radius: 4px;">QUEST 2026</h1>
+                
+                <p style="color: var(--game-accent); font-size: 0.9em; margin: 20px 0;">
+                    >> PRESS ANY KEY OR SELECT STAGE TO START <<
+                </p>
+
+                <div class="game-panel menu-container" style="max-width: 600px; margin: 0 auto;">
+                    <div style="color: var(--game-text-primary); font-size: 0.8em; margin-bottom: 15px; text-align: left;" class="pixel-font">
+                        [ SELECT STAGE ]
+                    </div>
+                    <div style="text-align: center;">
+                        <a href="#/stage-1-1" class="game-btn pixel-font">STAGE 1: BenQ CDI Water Dispenser</a>
+                        <a href="#/stage-2" class="game-btn pixel-font">STAGE 2: SAKURA P0532</a>
+                        <br>
+                        <a href="#/stage-3" class="game-btn pixel-font">STAGE 3: GE BLE POU</a>
+                        <a href="#/stage-4" class="game-btn pixel-font">STAGE 4: Summary</a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; font-size: 0.7em; color: #6272a4;">
+                    PLAYER1: 張 鐸|C0318      &nbsp;&nbsp;&nbsp;&nbsp;| PLAYER2: 洪誌遠|C0318
+                </div>
+            </section>
+
+            <section id="stage-1-1">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 01 // PAGE 1</div>
+                <h2>BenQ CDI Water Dispenser</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 50px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 40px !important;">
+                    
+                    <div style="flex: 1.2; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <img src="stage-1-2-1.png" style="border: 1px solid #fff; height: 450px; width: auto; object-fit: contain;">
+                        <img src="stage-1-2-2.png" style="border: 1px solid #fff; height: 450px; width: auto; object-fit: contain;">
+                        <img src="stage-1-2-3.png" style="border: 1px solid #fff; height: 450px; width: auto; object-fit: contain;">
+                        <img src="stage-1-2-4.jpg" style="border: 1px solid #fff; height: 450px; width: auto; object-fit: contain;">
+                        <img src="stage-1-2-5.jpg" style="border: 1px solid #fff; height: 450px; width: auto; object-fit: contain;">
+                    </div>
+                    
+                    <div style="flex: 1; text-align: left;">
+                        <ul style="font-size: 1.8em; line-height: 2.2; padding-left: 30px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>familiar with the basic operations of KiCad.</li>
+                            <li>Discussed PCB size and connector positions with ME.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <a href="#/menu-page" class="nav-btn">MENU</a>
+                    <a href="#/stage-1-2" class="nav-btn">NEXT >></a>
+                </div>
+            </section>
+            <section id="stage-1-2">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 01 // PAGE 2</div>
+                <h2>BenQ CDI Water Dispenser</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 40px; align-items: center; max-width: 1250px; margin: 0 auto; padding: 40px !important;">
+                    
+                    <div style="flex: 1.5; display: flex; flex-direction: row; gap: 20px; align-items: center;">
+                        
+                        <img src="stage1-1-1.jpg" style="width: 48%; height: auto; max-height: 415px; object-fit: contain;">
+                        
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 48%;">
+                            <img src="stage1-1-2.jpg" style="border: 1px solid #fff; width: 100%; height: auto; max-height: 200px; object-fit: contain;">
+                            <img src="stage1-1-3.jpg" style="border: 1px solid #fff; width: 100%; height: auto; max-height: 200px; object-fit: contain;">
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="flex: 1; text-align: left; padding-left: 20px;">
+                        <p class="pixel-font" style="color: var(--game-accent); font-size: 0.85em; margin-top: 0; margin-bottom: 25px; background: transparent !important; box-shadow: none !important; text-shadow: none !important; display: block;">MISSION: PCB soldering and testing</p>
+                        <ul style="font-size: 1.8em; line-height: 2.2; padding-left: 30px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>Learned PCB rework and modification.</li>
+                            <li>Performed PCB functional testing and Hardware Debugging.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <a href="#/stage-1-1" class="nav-btn"><< Previous</a>
+                    <a href="#/stage-1-3" class="nav-btn">Next >></a>
+                </div>
+            </section>
+
+
+            <section id="stage-1-3">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 01 // PAGE 3</div>
+                <h2 style="margin-bottom: 10px;">BenQ CDI Water Dispenser</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 40px; align-items: center; max-width: 1250px; margin: 0 auto; padding: 15px 40px !important;">
+                    
+                    <div style="flex: 1.5; display: flex; flex-direction: row; gap: 20px; align-items: center;">
+                        
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 48%;">
+                            <img src="stage1-3-1.jpg" style="width: 100%; height: auto; max-height: 200px; object-fit: contain;">
+                            <img src="stage1-3-2.jpg" style="width: 100%; height: auto; max-height: 200px; object-fit: contain;">
+                        </div>
+                        
+                        <img src="stage1-3-3.jpg" style="width: 48%; height: auto; max-height: 415px; object-fit: contain;">
+                        
+                    </div>
+                    
+                    <div style="flex: 1; text-align: left; padding-left: 20px;">
+                        <p class="pixel-font" style="color: var(--game-accent); font-size: 0.85em; margin-top: 0; margin-bottom: 15px; background: transparent !important; box-shadow: none !important; text-shadow: none !important; display: block;">MISSION: Assembled and tested full systems</p>
+                        <ul style="font-size: 1.8em; line-height: 1.9; padding-left: 30px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>Assisted in system assembly and part preparation.</li>
+                            <li>Helped with system testing and provided real-time feedback for fixes.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center; width: 100%;">
+                    <a href="#/stage-1-2" class="nav-btn" style="display: inline-block; margin: 0 8px;"><< Previous</a>
+                    <a href="#/menu-page" class="nav-btn" style="display: inline-block; margin: 0 8px;">Menu</a>
+                    <a href="#/stage-2" class="nav-btn" style="background: var(--game-accent); color: #000 !important;">Next Stage >></a>
+                </div>
+            </section>
+
+            <section id="stage-2">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 02 // SAKURA P0532</div>
+                <h2>SAKURA P0532</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 40px; align-items: center; max-width: 1250px; margin: 0 auto; padding: 15px 40px !important; position: relative;">
+                    
+                    <div style="flex: 1.5; display: flex; flex-direction: column; gap: 15px; justify-content: center;">
+                        <img src="stage2-1-2.jpg" style="width: 100%; height: auto; max-height: 230px; object-fit: contain;">
+                        
+                        <div style="display: flex; gap: 15px; width: 100%;">
+                            <img src="stage2-1.jpg" style="width: 48%; height: auto; max-height: 160px; object-fit: contain;">
+                            <img src="stage2-3.jpg" style="width: 48%; height: auto; max-height: 160px; object-fit: contain;">
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1; text-align: left; padding-left: 20px;">
+                        <p class="pixel-font" style="color: var(--game-accent); font-size: 0.85em; margin-top: 0; margin-bottom: 25px;">MISSION: Assisted with functional testing</p>
+                        <ul style="font-size: 1.8em; line-height: 2.0; padding-left: 30px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>Compiled results into tables, retested abnormal data, and marked them clearly.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center; width: 100%;">
+                    <a href="#/stage-1-3" class="nav-btn" style="display: inline-block; margin: 0 8px;"><< Previous</a>
+                    <a href="#/stage-2-2" class="nav-btn" style="display: inline-block; margin: 0 8px;">Next>></a>
+                </div>
+            </section>
+
+            <section id="stage-2-2">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 02 // SAKURA P0532</div>
+                <h2> SAKURA P0532</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 40px; align-items: center; max-width: 1250px; margin: 0 auto; padding: 20px 40px !important; border-color: #00ffcc;">
+                    
+                    <div style="flex: 2.1; display: flex; flex-direction: row; gap: 15px; justify-content: center; align-items: center;">
+                        <img src="stage-3-2.jpg" style="border: 1px solid #fff; width: 42%; height: auto; max-height: 430px; object-fit: contain;">
+                        <img src="stage-3-3.jpg" style="border: 1px solid #fff; width: 55%; height: auto; max-height: 430px; object-fit: contain;">
+                    </div>
+                    
+                    <div style="flex: 1; text-align: left; padding-left: 10px;">
+                        <p class="pixel-font" style="color: var(--game-accent); font-size: 0.85em; margin-top: 0; margin-bottom: 20px; background: transparent !important; box-shadow: none !important; text-shadow: none !important; display: block;">MISSION: Supported ACT testing</p>
+                        
+                        <ul style="font-size: 1.7em; line-height: 1.8; padding-left: 25px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>Checked board models, flashed firmware, tested, and reported results.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center; width: 100%;">
+                    <a href="#/stage-2" class="nav-btn" style="display: inline-block; margin: 0 8px;"><< Previous</a>
+                    <a href="#/menu-page" class="nav-btn" style="display: inline-block; margin: 0 8px;">Menu</a>
+                    <a href="#/stage-3" class="nav-btn" style="background: var(--game-accent); color: #000 !important;">Next Stage >></a>
+                </div>
+            </section>
+
+            <section id="stage-3">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-text-secondary);" class="pixel-font">STAGE 03 // GE BLE POU</div>
+                <h2>GE BLE POU</h2>
+                
+                <div class="game-panel" style="display: flex; gap: 40px; align-items: center; max-width: 1350px; margin: 0 auto; padding: 15px 40px !important; border-color: #00ffcc;">
+                    
+                    <div style="flex: 1.8; display: flex; flex-direction: row; gap: 15px; align-items: center; height: 420px;">
+                        
+                        <img src="stage-3-2-1.png" style="width: 48%; height: 100%; object-fit: contain;">
+                        
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 48%; height: 100%; justify-content: center;">
+                            <img src="stage-3-2-2.jpg" style="width: 100%; height: auto; max-height: 195px; object-fit: contain;">
+                            <img src="stage-3-2-3.png" style="width: 100%; height: auto; max-height: 195px; object-fit: contain;">
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="flex: 1.2; text-align: left; padding-left: 15px;">
+                        <p class="pixel-font" style="color: var(--game-accent); font-size: 0.85em; margin-top: 0; margin-bottom: 20px; background: transparent !important; box-shadow: none !important; text-shadow: none !important; display: block;">[ MISSION: Schematic & PCB Layout ]</p>
+                        
+                        <ul style="font-size: 1.7em; line-height: 1.8; padding-left: 25px; margin: 0; list-style-type: disc; color: #ffffff;">
+                            <li>Learned EasyEDA to assist in schematic capture and PCB layout.</li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center; width: 100%;">
+                    <a href="#/stage-2-2" class="nav-btn" style="display: inline-block; margin: 0 8px;"><< Previous</a>
+                    <a href="#/menu-page" class="nav-btn" style="display: inline-block; margin: 0 8px;">Menu</a>
+                    <a href="#/stage-4 "class="nav-btn" style="background: var(--game-accent); color: #000 !important;">Next Stage >></a>
+            </section>
+
+            <section id="stage-4">
+                <div style="text-align: left; font-size: 0.7em; color: var(--game-accent);" class="pixel-font">STAGE 04 // FINAL CLEAR</div>
+                <h1 class="pixel-font blink" style="color: var(--game-accent) !important; font-size: 2.8em !important; text-align: center; margin-bottom: 10px;">Summary</h1>
+                <div class="game-panel" style="border-color: var(--game-accent);">
+                    <h3 class="pixel-font" style="text-align: center; color: var(--game-text-primary) !important;">[ ALL SKILLS UNLOCKED ]</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 1.15em; line-height: 1.6; color: #ffffff; padding: 10px;">
+                        <div>⚡ <span>Software Use & Circuit Design</span><br><small style="color: #aaa;">KiCad & EasyEDA Schematic/Layout</small></div>
+                        <div>⚡ <span>Hardware Modification & Troubleshooting</span><br><small style="color: #aaa;">PCB Rework, Soldering & Debugging</small></div>
+                        <div>⚡ <span>Function Testing & Validation</span><br><small style="color: #aaa;">Data Compilation & Test Support</small></div>
+                        <div>⚡ <span>Mechanical Machining & Hardware Integration</span><br><small style="color: #aaa;">ME Collaboration & Full System Assembly</small></div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 25px;">
+                    <p class="pixel-font" style="color: #6272a4; font-size: 0.7em;">THANK YOU FOR PLAYING · Q&A SESSION OPEN</p>
+                    <a href="#/stage-3" class="nav-btn" style="display: inline-block; margin: 0 8px;"><< Previous</a>
+                    <a href="#/menu-page" class="nav-btn">[ RETURN TO MENU ]</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide' /* 改為乾淨的水平滑動，方便分頁切換 */
+        });
+    </script>
+</body>
+</html>
